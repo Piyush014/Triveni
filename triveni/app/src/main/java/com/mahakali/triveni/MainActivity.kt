@@ -41,6 +41,7 @@ import java.io.FileOutputStream
 import java.io.OutputStream
 import android.graphics.Typeface
 import android.net.Uri
+import android.util.Log
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import java.util.*
@@ -49,6 +50,7 @@ import java.util.*
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Log.d("piyush", "onCreate: size of image")
         setContent {
             TriveniBannerScreen()
         }
@@ -139,7 +141,8 @@ fun TriveniBannerScreen() {
 
         Box(
             modifier = Modifier
-                .fillMaxWidth()
+                .height(400.dp)
+                .width(400.dp)
                 .padding(11.dp)
                 .aspectRatio(backgroundImage.width / backgroundImage.height.toFloat())
                 .background(Color.LightGray),
@@ -161,7 +164,9 @@ fun TriveniBannerScreen() {
             value = dateText,
             onValueChange = { dateText = it },
             label = { Text("Enter Date") },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
             trailingIcon = {
                 IconButton(onClick = { datePickerDialog.show() }) {
                     Icon(
@@ -178,7 +183,9 @@ fun TriveniBannerScreen() {
             value = priceText,
             onValueChange = { priceText = it },
             label = { Text("Enter Gold Price (INR)") },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
         )
 
         Spacer(modifier = Modifier.height(16.dp))
